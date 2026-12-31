@@ -78,12 +78,15 @@ function normalizeGoogleBooks(items: GoogleBook[]): Suggestion[] {
 export async function GET(request: NextRequest) {
   const query = request.nextUrl.searchParams.get("q")?.trim().slice(0, 120) ?? "";
   if (query.length < 2) return NextResponse.json({ books: [], sourceAvailable: true });
+  const compactIsbn = query.replace(/[\s-]/g, "");
+  const isIsbn = /^(?:\d{9}[\dXx]|\d{13})$/.test(compactIsbn);
+  const providerQuery = isIsbn ? `isbn:${compactIsbn}` : query;
   const openUrl = new URL("https://openlibrary.org/search.json");
-  openUrl.searchParams.set("q", query);
+  openUrl.searchParams.set("q", providerQuery);
   openUrl.searchParams.set("limit", "10");
   openUrl.searchParams.set("fields", "key,title,author_name,first_publish_year,cover_i,edition_count,publisher,isbn,language,subject,first_sentence");
   const googleUrl = new URL("https://www.googleapis.com/books/v1/volumes");
-  googleUrl.searchParams.set("q", query);
+  googleUrl.searchParams.set("q", providerQuery);
   googleUrl.searchParams.set("maxResults", "10");
   googleUrl.searchParams.set("printType", "books");
   const requestOptions = {

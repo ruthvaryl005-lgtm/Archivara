@@ -144,7 +144,7 @@ export async function getCategoryOptions(): Promise<string[]> {
       orderBy: { category: "asc" },
       select: { category: true },
     });
-    return records.map((record) => record.category);
+    return [...new Set([...previewCategories, ...records.map((record) => record.category)])].sort((a, b) => a.localeCompare(b));
   } catch {
     reportCatalogueFallback("categories");
     return previewCategories;

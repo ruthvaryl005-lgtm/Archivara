@@ -2,7 +2,7 @@
 
 **Product:** A global, multilingual knowledge library  
 **Tagline:** The World's Knowledge, Preserved.  
-**Status:** Architecture proposal — implementation has not started.
+**Status:** Living architecture document — application foundation and initial library UI are implemented; database integration and production content remain in progress.
 
 ## 1. Product direction
 
@@ -13,7 +13,7 @@ It is not merely a dictionary or a machine-translation app. It must preserve the
 ## 2. Technology foundation
 
 - **Web framework:** Next.js
-- **UI:** React and Tailwind CSS
+- **UI:** React and CSS design system
 - **Database:** Neon (managed PostgreSQL)
 - **Data access:** Prisma
 - **File and media storage:** Select an object-storage provider during implementation; do not store large book files or audio blobs directly in PostgreSQL.
@@ -165,18 +165,19 @@ This is original product copy for Archivara, not a quotation.
 9. Add audio and AI-assisted features behind clear quality, provenance, privacy, and cost controls.
 10. Test accessibility, right-to-left layouts, scripts, backups, and security before launch.
 
-## 11. Current status
+## 11. Current implementation status
 
-1. Confirm this architecture and create the database schema.
-2. Create the Next.js application and establish design tokens/components.
-3. Connect Neon and Prisma using environment variables kept out of Git.
-4. Implement the language registry and core library entities.
-5. Build editorial workflows and a small, rights-cleared sample collection.
-6. Build the reader, collections, and search.
-7. Add citations, research tools, and comparisons.
-8. Add audio and AI-assisted features behind clear quality, provenance, privacy, and cost controls.
-9. Test accessibility, right-to-left layouts, scripts, backups, and security before launch.
+Implemented in the repository:
+- Next.js application foundation and responsive visual system.
+- Sample catalogue browsing, search, and filters.
+- Work detail pages and a reading-room placeholder.
+- Prisma models for language records, works, editions, chapters, contributors, source provenance, rights records, and editorial publication states.
+- GitHub Actions quality-check workflow configuration.
 
-## 10. Current status
+Not yet complete:
+- Live Neon database connection and migrations.
+- Database-backed catalogue queries and language registry administration.
+- Authentication, user accounts, editorial dashboard, and media storage.
+- Verified full-text editions and production deployment.
 
-This document records the proposed architecture only. No database, application, authentication, storage, or deployment is claimed to exist yet. Provider-specific choices and the detailed Prisma schema should be validated before implementation.
+The sample catalogue is demonstration metadata only. Do not treat it as a verified or complete collection.

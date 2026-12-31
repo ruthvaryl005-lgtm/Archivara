@@ -1,6 +1,7 @@
 import { Prisma } from "@prisma/client";
 import { categories as previewCategories, languages as previewLanguages, works as previewWorks, type Work } from "@/lib/catalog";
 import { databaseConfigured, prisma } from "@/lib/prisma";
+import { languageRegistry } from "@/lib/language-registry";
 
 export type LanguageOption = {
   tag: string;
@@ -15,12 +16,7 @@ export type CatalogueFilters = {
   category?: string;
 };
 
-const previewLanguageOptions: LanguageOption[] = previewLanguages.map((name) => ({
-  tag: name,
-  name,
-  nativeName: null,
-  direction: name === "Arabic" ? "RTL" : "LTR",
-}));
+const previewLanguageOptions: LanguageOption[] = languageRegistry;
 
 function filterPreview(filters: CatalogueFilters): Work[] {
   const query = filters.query?.trim().toLocaleLowerCase() ?? "";

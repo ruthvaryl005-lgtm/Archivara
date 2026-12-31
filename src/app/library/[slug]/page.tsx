@@ -1,18 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { works } from "@/lib/catalog";
+import { getWorkBySlug } from "@/lib/catalogue";
 
-export function generateStaticParams() {
-  return works.map((work) => ({ slug: work.slug }));
-}
-
-export default async function WorkPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function WorkPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const work = works.find((item) => item.slug === slug);
+  const work = await getWorkBySlug(slug);
   if (!work) notFound();
 
   return (
@@ -36,7 +28,7 @@ export default async function WorkPage({
           <p className="eyebrow">✧ EDITION RECORD</p>
           <h2 id="provenance-title">Edition &amp; rights information</h2>
           <p>{work.rights}</p>
-          <p className="notice">Archivara will publish full texts only when the specific edition, source and distribution rights have been checked. This preview record does not yet contain a verified full-text edition.</p>
+          <p className="notice">Full texts are made available only when the specific edition, source and distribution rights have been checked.</p>
         </section>
       </article>
     </main>

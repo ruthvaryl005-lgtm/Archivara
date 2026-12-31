@@ -126,5 +126,7 @@ export async function getWorkBySlug(slug: string): Promise<Work | null> {
     category: record.category,
     description: record.description ?? edition.summary ?? "No description has been added yet.",
     rights: edition.rights?.status ?? "Rights status unverified",
+    coverUrl: edition.coverUrl,
+    coverSourceUrl: edition.coverSourceUrl,
   };
 }

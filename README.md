@@ -8,15 +8,23 @@ Archivara is a multilingual global knowledge library designed to make knowledge 
 
 Bring books, primary sources, original research, careful explanations, and cross-cultural perspectives into one trustworthy knowledge platform.
 
-## Initial language scope
+## Language scope
 
-- English
-- Spanish
-- Kiswahili
-- Chinese
-- Japanese
-- French
-- Swedish
+Archivara is designed for **all international languages**, not a fixed shortlist. The platform will use an extensible language system so additional languages, regional variants, and writing systems can be supported without redesigning the product.
+
+The first development and testing languages include English, Spanish, Kiswahili, Chinese, Japanese, French, and Swedish. These are an initial rollout set, not the platform's limit.
+
+Language support will account for:
+
+- Language and regional-variant identifiers (for example, locale tags)
+- Multiple scripts and writing systems
+- Right-to-left and left-to-right layouts
+- Unicode text, diacritics, and appropriate fonts
+- Original works, human translations, machine translations, and AI-assisted translations as clearly labelled versions
+- Search and discovery across languages, with language-aware indexing
+- Translation provenance, review status, and quality indicators
+
+Coverage will be expanded progressively and transparently. A language will not be described as fully supported until its interface, search, content rendering, and relevant accessibility features have been tested.
 
 ## Planned capabilities
 

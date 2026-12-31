@@ -75,6 +75,8 @@ export async function getCatalogue(filters: CatalogueFilters = {}): Promise<Work
       category: record.category,
       description: record.description ?? edition.summary ?? "No description has been added yet.",
       rights: edition.rights?.status ?? "Rights status unverified",
+      coverUrl: edition.coverUrl,
+      coverSourceUrl: edition.coverSourceUrl,
     }];
   });
 }

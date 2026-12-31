@@ -29,7 +29,7 @@ export async function GET(request: NextRequest) {
     }
     const data = (await response.json()) as { docs?: OpenLibraryDoc[] };
     const books = (data.docs ?? []).slice(0, 8).map((book) => {
-      const sourcePath = typeof book.key === "string" && /^\\/works\\/OL\\d+W$/.test(book.key) ? book.key : null;
+      const sourcePath = typeof book.key === "string" && /^\/works\/OL\d+W$/.test(book.key) ? book.key : null;
       const coverId = Number.isInteger(book.cover_i) && (book.cover_i ?? 0) > 0 ? book.cover_i : null;
       return {
         key: sourcePath ?? "",

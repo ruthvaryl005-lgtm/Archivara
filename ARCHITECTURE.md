@@ -2,7 +2,7 @@
 
 **Product:** A global, multilingual knowledge library  
 **Tagline:** The World's Knowledge, Preserved.  
-**Status:** Living architecture document — application foundation and initial library UI are implemented; database integration and production content remain in progress.
+**Status:** Living architecture document — public preview deployment, catalogue UI, publisher pricing desk, and media-studio framework are implemented; persistent database, publisher accounts, checkout, and real media content remain in progress.
 
 ## 1. Product direction
 
@@ -48,7 +48,7 @@ Store original-language identity separately from the language of each edition. A
 | Collection | Curated library groupings |
 | CollectionItem | Ordered works or editions within a collection |
 | Source | Bibliographic or archival source and provenance details |
-| RightsRecord | Copyright, licence, public-domain status, permissions, and usage notes |
+| RightsRecord | Copyright, licence, public-domain status, permissions, and usage notes |\n| PublisherSubmission | Publisher intake metadata, requested price, rights evidence, and editorial status |\n| LearningResource | Rights-verified audio narration, video explainers, transcripts, captions, and study guides |
 | Citation | References supporting claims, explanations, or research |
 | Annotation | Notes attached to a work, edition, or chapter |
 | ResearchNote | User's saved research and analysis |

@@ -79,9 +79,7 @@ export default function BookSearch() {
               <article className="bookSuggestion" key={book.key || book.title}>
                 <Link className="bookCoverLink" href={book.sourceUrl} target="_blank" rel="noreferrer" aria-label={`View ${book.title} at Open Library`}>
                   {book.coverUrl ? (
-                    // External cover artwork is served by Open Library.
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img className="bookCover" src={book.coverUrl} alt={`Cover of ${book.title}`} loading="lazy" />
+                    <Image className="bookCover" src={book.coverUrl} alt={`Cover of ${book.title}`} width={400} height={600} unoptimized />
                   ) : (
                     <span className="bookCoverMissing"><span aria-hidden="true">✧</span><small>Cover unavailable</small></span>
                   )}

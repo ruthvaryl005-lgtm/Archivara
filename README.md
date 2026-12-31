@@ -57,7 +57,7 @@ Coverage will be expanded progressively and transparently. A language will not b
 
 ## Development status
 
-The repository contains the Next.js application, cover-based external book discovery, a catalogue service with preview fallback, edition detail pages, a publisher pricing desk, and an Archivara Studio experience for rights-reviewed audio and video resources. The public Render deployment currently runs in preview mode: no database environment variable is configured, and authentication, checkout, verified full-text content, and publisher payouts are not yet enabled.
+The repository contains the Next.js 16 application, cover-based external book discovery, a catalogue service with preview fallback, edition detail pages, a publisher pricing desk, and an Archivara Studio experience for rights-reviewed audio and video resources. The Render deployment runs in preview mode until the Neon database is connected. Authentication, checkout, verified full-text content, and publisher payouts are not yet enabled.
 
 ## Catalogue engine setup
 
@@ -109,7 +109,7 @@ Only resources marked published and rights-verified are returned to public work 
 
 ## Production prerequisites
 
-The Render service currently has no environment variables configured. In particular, `DATABASE_URL` is absent, so the site uses its preview catalogue. Before enabling publisher submissions or persistent content:
+The Render service currently has no environment variables configured. In particular, `DATABASE_URL` is absent, so the site uses its preview catalogue. The project has moved from unsupported Prisma 6 to supported Prisma 7; Prisma 8 is a separate major migration and must not be applied with `npm audit fix --force`. Before enabling publisher submissions or persistent content:
 1. Create the Neon PostgreSQL database and add its private connection string to Render as `DATABASE_URL`.
 2. Generate and review the initial Prisma migration against the empty database, then apply it with `npm run db:deploy`.
 3. Configure authentication and role-based publisher/editor access.

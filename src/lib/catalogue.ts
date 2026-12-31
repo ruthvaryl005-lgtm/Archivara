@@ -1,5 +1,5 @@
 import { Prisma } from "@prisma/client";
-import { categories as previewCategories, languages as previewLanguages, works as previewWorks, type Work } from "@/lib/catalog";
+import { categories as previewCategories, works as previewWorks, type Work } from "@/lib/catalog";
 import { databaseConfigured, prisma } from "@/lib/prisma";
 import { languageRegistry } from "@/lib/language-registry";
 

@@ -57,7 +57,7 @@ Coverage will be expanded progressively and transparently. A language will not b
 
 ## Development status
 
-The repository now contains a Next.js application foundation, a sample catalogue, library search/filtering, work detail pages, a reading-room placeholder, and an expanded Prisma schema for languages, editions, contributors, sources, rights, and editorial status. The catalogue is still sample data; database connectivity, authentication, verified full-text content, and production deployment are not yet complete.
+The repository contains the Next.js application, cover-based external book discovery, a catalogue service with preview fallback, edition detail pages, a publisher pricing desk, and an Archivara Studio experience for rights-reviewed audio and video resources. The public Render deployment currently runs in preview mode: no database environment variable is configured, and authentication, checkout, verified full-text content, and publisher payouts are not yet enabled.
 
 ## Catalogue engine setup
 
@@ -81,3 +81,40 @@ Useful commands:
 The starter language seed is intentionally small. The language table accepts additional BCP 47 tags and script identifiers; it is not a claim that every language has already been populated or fully tested.
 
 Only records with an approved publication status and a published edition are shown in the public catalogue. Each edition must have its own rights and provenance review before full text is released. Do not mark a record published merely to make it appear in the catalogue.
+
+
+## Publishing and pricing
+
+The Publishing Desk at `/publish` explains the planned publisher workflow and suggested launch price bands. Prices are stored per edition in integer minor units (`priceCents`) with an ISO-style currency code (`currency`); no payment is collected by the current deployment.
+
+Suggested starting retail ranges (USD):
+- Short works: $0.99–$2.99
+- Standard digital books: $3.99–$6.99
+- Specialist editions: $7.99–$12.99
+- Audiobook editions: $4.99–$14.99
+
+These are planning guidelines, not automatic prices or a guarantee of market demand. Public-domain source texts should remain freely accessible where possible. New translations, annotations, recordings, and other derivative editions require their own rights review. Payment processing, publisher identity verification, refunds, taxes, revenue shares, and payout controls must be implemented before sales are enabled.
+
+The Prisma schema includes a `PublisherSubmission` model for future editorial intake. The live site does not yet accept or store submissions because a database, secure publisher accounts, and manuscript storage are not configured.
+
+## Archivara Studio: audio and video
+
+The Studio is available at `/studio`, and work pages include a media panel. The data model supports:
+- `AUDIO_NARRATION` and `AUDIO_OVERVIEW` resources with native browser audio playback.
+- `EXPLAINER_VIDEO` resources, including privacy-enhanced YouTube embeds for approved links.
+- Captions, transcripts, language tags, duration, and explicit rights-verification state.
+- `STUDY_GUIDE` resources.
+
+Only resources marked published and rights-verified are returned to public work pages. No audiobook files or explanatory videos are bundled as sample content; the Studio will show an honest empty state until approved media is added.
+
+## Production prerequisites
+
+The Render service currently has no environment variables configured. In particular, `DATABASE_URL` is absent, so the site uses its preview catalogue. Before enabling publisher submissions or persistent content:
+1. Create the Neon PostgreSQL database and add its private connection string to Render as `DATABASE_URL`.
+2. Generate and review the initial Prisma migration against the empty database, then apply it with `npm run db:deploy`.
+3. Configure authentication and role-based publisher/editor access.
+4. Add private object storage for manuscripts and audio/video assets; never store uploaded binaries in the Git repository.
+5. Integrate a payment provider only after checkout, tax, refunds, publisher verification, and payout rules have been reviewed.
+6. Add editorial tooling for rights evidence, approval, takedowns, and resource moderation.
+
+Do not publish or sell an edition until the relevant rights holder and distribution permission have been verified.

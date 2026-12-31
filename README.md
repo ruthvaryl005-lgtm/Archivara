@@ -51,10 +51,10 @@ Coverage will be expanded progressively and transparently. A language will not b
 
 - Next.js / React
 - Tailwind CSS
-- Supabase / PostgreSQL
+- Neon / PostgreSQL
 - Prisma
 - Multilingual search and audio services (to be selected after requirements and cost review)
 
 ## Development status
 
-This repository is the starting point. The first milestone is the product foundation and documented architecture; no production features are claimed yet.
+The repository now contains a Next.js application foundation, a sample catalogue, library search/filtering, work detail pages, a reading-room placeholder, and an expanded Prisma schema for languages, editions, contributors, sources, rights, and editorial status. The catalogue is still sample data; database connectivity, authentication, verified full-text content, and production deployment are not yet complete.

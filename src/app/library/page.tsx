@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BookSearch from "@/components/BookSearch";
 import { getCatalogue, getCategoryOptions, getLanguageOptions } from "@/lib/catalogue";
 
 type Params = Promise<{ q?: string; language?: string; category?: string }>;
@@ -21,6 +22,7 @@ export default async function Library({ searchParams }: { searchParams: Params }
         <p className="eyebrow">✧ &nbsp; ARCHIVARA — THE GLOBAL COLLECTION &nbsp; ✧</p>
         <h1>Explore the library.</h1>
         <p>Discover ideas across languages and generations. Published catalogue records appear here as they are reviewed.</p>
+        <BookSearch />
         <form className="filters" action="/library" role="search">
           <label>Search<input type="search" maxLength={200} name="q" defaultValue={query} placeholder="Title, author or topic" /></label>
           <label>Language<select name="language" defaultValue={language}><option value="">All languages</option>{languages.map((item) => <option key={item.tag} value={item.tag}>{item.name}{item.nativeName && item.nativeName !== item.name ? ` · ${item.nativeName}` : ""}</option>)}</select></label>

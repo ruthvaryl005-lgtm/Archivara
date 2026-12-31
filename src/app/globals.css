@@ -179,3 +179,19 @@ footer{border-top:1px solid #a855f766;box-shadow:0 -5px 24px #a855f722}footer>sp
 .bookDescription{font-size:.86rem;line-height:1.6;color:#ded2e9}
 .bookSubjects{display:inline-block;line-height:1.4;color:#d8c7ed}
 @media(max-width:640px){.nav nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}.bookSuggestion{grid-template-columns:88px minmax(0,1fr)}}
+
+/* Archivara Studio playback */
+.studioResourceSection{max-width:1180px;margin:0 auto;padding:30px clamp(20px,6vw,80px) 80px}
+.studioResourceSection>h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(2rem,4vw,3rem);color:#ffe6a0}
+.studioEmptyState,.studioResourceCard{padding:clamp(22px,4vw,34px);border:1px solid transparent;border-radius:22px;background:linear-gradient(145deg,#1b1228,#100d19) padding-box,conic-gradient(from var(--orbit),#ff78c6,#ffc66b,#fff09b,#a9f2a1,#6fe8ff,#a78bfa,#ff78c6) border-box;box-shadow:0 0 24px #a855f733}
+.studioEmptyState p,.studioResourceCard p{color:#ded2e9;line-height:1.7}
+.studioResourceGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.studioResourceCard h3{font-family:Georgia,serif;font-size:1.5rem;font-weight:400;color:#ffe6a0}
+.studioResourceCard .eyebrow{margin:0 0 12px}
+.studioResourceWork a,.studioResourceCard a:not(.cta){color:#d8b4fe;text-decoration:underline;text-underline-offset:4px}
+.studioAudioPlayer,.studioVideoPlayer{display:block;width:100%;margin:18px 0;border-radius:12px}
+.studioVideoFrame{position:relative;width:100%;aspect-ratio:16/9;margin:18px 0;overflow:hidden;border-radius:14px;background:#08070c}
+.studioVideoFrame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.studioResourceCard details{margin:16px 0;padding:14px;border-radius:12px;background:#08070c88;color:#f3eefb}
+.studioResourceCard summary{cursor:pointer;color:#ffe6a0}
+.studioResourceCard small{color:#d8c7ed}

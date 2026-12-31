@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
@@ -12,6 +11,12 @@ type BookSuggestion = {
   editionCount: number;
   coverUrl: string | null;
   sourceUrl: string;
+  provider: "Open Library" | "Google Books";
+};
+
+type SearchResponse = {
+  books?: BookSuggestion[];
+  sourceAvailable?: boolean;
 };
 
 type Props = { initialQuery?: string };
@@ -21,6 +26,7 @@ export default function BookSearch({ initialQuery = "" }: Props) {
   const [books, setBooks] = useState<BookSuggestion[]>([]);
   const [loading, setLoading] = useState(false);
   const [searched, setSearched] = useState(false);
+  const [sourceAvailable, setSourceAvailable] = useState(true);
 
   useEffect(() => {
     const clean = query.trim();
@@ -36,21 +42,23 @@ export default function BookSearch({ initialQuery = "" }: Props) {
           signal: controller.signal,
           headers: { Accept: "application/json" },
         });
-        if (!response.ok) throw new Error("Book search is temporarily unavailable");
-        const data = await response.json() as { books?: BookSuggestion[]; sourceAvailable?: boolean };
+        if (!response.ok) throw new Error("External book catalogues are temporarily unavailable");
+        const data = await response.json() as SearchResponse;
         if (!controller.signal.aborted) {
           setBooks(Array.isArray(data.books) ? data.books : []);
+          setSourceAvailable(data.sourceAvailable !== false);
           setSearched(true);
         }
       } catch {
         if (!controller.signal.aborted) {
           setBooks([]);
+          setSourceAvailable(false);
           setSearched(true);
         }
       } finally {
         if (!controller.signal.aborted) setLoading(false);
       }
-    }, 180);
+    }, 250);
 
     return () => {
       window.clearTimeout(timer);
@@ -60,52 +68,58 @@ export default function BookSearch({ initialQuery = "" }: Props) {
 
   return (
     <div className="bookSearchField">
-      <label htmlFor="book-cover-search">Search title, author or topic
-        <input
-          id="book-cover-search"
-          className="bookSearchInput"
-          type="search"
-          name="q"
-          value={query}
-          onChange={(event) => {
-            setBooks([]);
-            setSearched(false);
-            setLoading(false);
-            setQuery(event.target.value);
-          }}
-          maxLength={120}
-          placeholder="Start typing a book or author…"
-          autoComplete="off"
-          aria-controls="book-typeahead-results"
-          aria-expanded={books.length > 0 || loading}
-        />
-      </label>
+      <label htmlFor="book-cover-search">Search international book catalogues</label>
+      <input
+        id="book-cover-search"
+        className="bookSearchInput"
+        type="search"
+        name="q"
+        value={query}
+        onChange={(event) => {
+          setBooks([]);
+          setSearched(false);
+          setSourceAvailable(true);
+          setLoading(false);
+          setQuery(event.target.value);
+        }}
+        maxLength={120}
+        placeholder="Type a title, author or topic in any supported script…"
+        autoComplete="off"
+        aria-controls="book-typeahead-results"
+        aria-expanded={books.length > 0 || loading || searched}
+      />
+      <p className="bookSearchHint">Live discovery from Open Library and Google Books. Try original-language titles and author names.</p>
       <div id="book-typeahead-results" className="bookTypeahead" aria-live="polite">
-        {query.trim().length >= 2 && loading && <p className="bookSearchStatus" role="status">Searching book collections…</p>}
+        {query.trim().length >= 2 && loading && <p className="bookSearchStatus" role="status">Searching external book catalogues…</p>}
         {query.trim().length >= 2 && !loading && searched && books.length === 0 && (
-          <p className="bookSearchStatus">No suggestions found. Try another title or spelling.</p>
+          <p className="bookSearchStatus" role="status">
+            {sourceAvailable ? "No matching external records found. Try the original title, author or another spelling." : "External catalogues are temporarily unavailable. Your Archivara library remains available."}
+          </p>
         )}
         {books.length > 0 && (
-          <div className="bookSuggestionGrid">
-            {books.map((book) => (
-              <article className="bookSuggestion" key={book.key || `${book.title}-${book.year ?? "unknown"}`}>
-                <Link className="bookCoverLink" href={book.sourceUrl} target="_blank" rel="noreferrer" aria-label={`View ${book.title} at Open Library`}>
-                  {book.coverUrl ? (
-                    <Image className="bookCover" src={book.coverUrl} alt={`Cover of ${book.title}`} width={400} height={600} unoptimized />
-                  ) : (
-                    <span className="bookCoverMissing"><span aria-hidden="true">✧</span><small>Cover unavailable</small></span>
-                  )}
-                </Link>
-                <div className="bookSuggestionInfo">
-                  <h3><Link href={book.sourceUrl} target="_blank" rel="noreferrer">{book.title}</Link></h3>
-                  <p>{book.authors.join(", ") || "Author not listed"}</p>
-                  {book.year && <span>{book.year}</span>}
-                  {book.editionCount > 0 && <span>{book.editionCount} recorded editions</span>}
-                  <small>Book record: Open Library</small>
-                </div>
-              </article>
-            ))}
-          </div>
+          <>
+            <p className="bookSearchStatus" role="status">{books.length} external catalogue {books.length === 1 ? "record" : "records"} found. These are discovery links, not Archivara-published editions.</p>
+            <div className="bookSuggestionGrid">
+              {books.map((book) => (
+                <article className="bookSuggestion" key={book.key}>
+                  <a className="bookCoverLink" href={book.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`View ${book.title} at ${book.provider}`}>
+                    {book.coverUrl ? (
+                      <Image className="bookCover" src={book.coverUrl} alt={`Cover of ${book.title}`} width={400} height={600} unoptimized />
+                    ) : (
+                      <span className="bookCoverMissing"><span aria-hidden="true">✧</span><small>Cover unavailable</small></span>
+                    )}
+                  </a>
+                  <div className="bookSuggestionInfo">
+                    <h3><a href={book.sourceUrl} target="_blank" rel="noopener noreferrer">{book.title}</a></h3>
+                    <p>{book.authors.join(", ") || "Author not listed"}</p>
+                    {book.year && <span>{book.year}</span>}
+                    {book.editionCount > 0 && <span>{book.editionCount} recorded editions in Open Library</span>}
+                    <small>External record · {book.provider}</small>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </>
         )}
       </div>
     </div>

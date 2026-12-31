@@ -73,6 +73,7 @@ export default function BookSearch({ initialQuery = "" }: Props) {
         id="book-cover-search"
         className="bookSearchInput"
         type="search"
+        dir="auto"
         name="q"
         value={query}
         onChange={(event) => {
@@ -110,8 +111,8 @@ export default function BookSearch({ initialQuery = "" }: Props) {
                     )}
                   </a>
                   <div className="bookSuggestionInfo">
-                    <h3><a href={book.sourceUrl} target="_blank" rel="noopener noreferrer">{book.title}</a></h3>
-                    <p>{book.authors.join(", ") || "Author not listed"}</p>
+                    <h3 dir="auto"><a href={book.sourceUrl} target="_blank" rel="noopener noreferrer">{book.title}</a></h3>
+                    <p dir="auto">{book.authors.join(", ") || "Author not listed"}</p>
                     {book.year && <span>{book.year}</span>}
                     {book.editionCount > 0 && <span>{book.editionCount} recorded editions in Open Library</span>}
                     <small>External record · {book.provider}</small>

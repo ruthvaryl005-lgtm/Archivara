@@ -166,3 +166,16 @@ footer{border-top:1px solid #a855f766;box-shadow:0 -5px 24px #a855f722}footer>sp
 .bookSuggestionInfo h3 a{overflow-wrap:anywhere}
 .bookSuggestionInfo p{overflow-wrap:anywhere}
 @media(max-width:600px){.bookSearchField{flex-basis:100%}.bookSuggestionGrid{grid-template-columns:1fr}}
+
+
+/* External discovery catalogue metadata */
+.externalCatalogPage{min-height:100vh}.externalCatalogHero{max-width:1180px;margin:0 auto;padding:clamp(48px,8vw,100px) clamp(20px,6vw,80px) 28px}
+.externalCatalogHero h1{background:var(--spectrum);background-clip:text;color:transparent}
+.externalCatalogHero>p:not(.eyebrow){max-width:760px;color:var(--muted);line-height:1.8}
+.externalCatalogSearch{max-width:1180px;margin:0 auto;padding:20px clamp(20px,6vw,80px) 90px}
+.externalCatalogSearch .bookSearchField{padding:clamp(18px,4vw,32px);border:1px solid transparent;border-radius:24px;background:linear-gradient(#100d19,#100d19) padding-box,conic-gradient(from var(--orbit),#ff78c6,#ffc66b,#fff09b,#a9f2a1,#6fe8ff,#a78bfa,#ff78c6) border-box;box-shadow:0 0 28px #a855f744}
+.bookMetadata{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.bookMetadata span,.bookSubjects{font-size:.76rem;color:#f6dba0;padding:5px 8px;border:1px solid #d6a94c55;border-radius:999px;background:#d6a94c0d}
+.bookDescription{font-size:.86rem;line-height:1.6;color:#ded2e9}
+.bookSubjects{display:inline-block;line-height:1.4;color:#d8c7ed}
+@media(max-width:640px){.nav nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}.bookSuggestion{grid-template-columns:88px minmax(0,1fr)}}

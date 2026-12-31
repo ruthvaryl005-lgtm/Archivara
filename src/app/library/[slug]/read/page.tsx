@@ -1,18 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { works } from "@/lib/catalog";
+import { getWorkBySlug } from "@/lib/catalogue";
 
-export function generateStaticParams() {
-  return works.map((work) => ({ slug: work.slug }));
-}
-
-export default async function ReaderPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function ReaderPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const work = works.find((item) => item.slug === slug);
+  const work = await getWorkBySlug(slug);
   if (!work) notFound();
 
   return (
@@ -29,8 +21,8 @@ export default async function ReaderPage({
         <div className="readerRule" />
         <section className="readerNotice" aria-labelledby="edition-status">
           <span className="readerSymbol" aria-hidden="true">✧</span>
-          <h2 id="edition-status">This reading edition is not available yet.</h2>
-          <p>Archivara has a catalogue record for this work, but it does not yet have a verified text for this edition. We won't substitute an unverified copy or invent the contents.</p>
+          <h2 id="edition-status">The reading text is not available yet.</h2>
+          <p>Archivara has a published catalogue record for this work, but a verified, readable text has not yet been attached. We will not substitute an unverified copy or invent the contents.</p>
           <p className="readerRights">{work.rights}</p>
           <Link className="cta" href={`/library/${work.slug}`}>View edition record <span aria-hidden="true">↗</span></Link>
         </section>

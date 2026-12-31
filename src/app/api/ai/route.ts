@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
   if (!message) return NextResponse.json({ error: "Enter a question." }, { status: 400 });
   if (message.length > MAX_MESSAGE_CHARS) return NextResponse.json({ error: "Please keep your question under 4,000 characters." }, { status: 413 });
 
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   if (!/^[a-zA-Z0-9._-]+$/.test(model)) return NextResponse.json({ error: "Invalid model configuration." }, { status: 503 });
   try {
     const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {

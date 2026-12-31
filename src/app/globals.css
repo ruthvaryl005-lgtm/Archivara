@@ -154,3 +154,15 @@ footer{border-top:1px solid #a855f766;box-shadow:0 -5px 24px #a855f722}footer>sp
 .siteCredit>span{letter-spacing:.2em;color:#ffe6a0;text-shadow:0 0 14px #e8c97a}
 .siteCredit p{margin:0}.siteCredit strong{background:var(--gold);background-clip:text;color:transparent}
 @media(max-width:560px){.siteCredit{justify-content:center;text-align:center;flex-direction:column}}
+
+
+/* International external catalogue search */
+.bookSearchField{flex:1 1 100%;min-width:100%;display:grid;gap:9px}
+.bookSearchField>label{display:block;color:#f1d9ff;font-weight:650;letter-spacing:.04em}
+.bookSearchHint{margin:0;color:#bfb1d2;font-size:.76rem;line-height:1.5}
+.bookSearchInput{width:100%;min-width:0}
+.bookTypeahead{width:100%;min-width:0}
+.bookSearchStatus{padding:12px 14px;border:1px solid #a78bfa55;border-radius:12px;background:#100d19;color:#ffe6a0;line-height:1.55}
+.bookSuggestionInfo h3 a{overflow-wrap:anywhere}
+.bookSuggestionInfo p{overflow-wrap:anywhere}
+@media(max-width:600px){.bookSearchField{flex-basis:100%}.bookSuggestionGrid{grid-template-columns:1fr}}

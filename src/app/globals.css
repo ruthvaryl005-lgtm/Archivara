@@ -195,3 +195,20 @@ footer{border-top:1px solid #a855f766;box-shadow:0 -5px 24px #a855f722}footer>sp
 .studioResourceCard details{margin:16px 0;padding:14px;border-radius:12px;background:#08070c88;color:#f3eefb}
 .studioResourceCard summary{cursor:pointer;color:#ffe6a0}
 .studioResourceCard small{color:#d8c7ed}
+
+/* Live book type-ahead: keep results attached to the search field. */
+.bookSearchField{position:relative;z-index:20}
+.bookTypeahead{position:absolute;top:calc(100% - 1px);left:0;right:0;z-index:60;max-height:min(68vh,560px);overflow:auto;padding:12px;border:1px solid transparent;border-radius:0 0 18px 18px;background:linear-gradient(145deg,#171120,#0b0910) padding-box,conic-gradient(from var(--orbit),#ff78c6,#ffc66b,#fff09b,#a9f2a1,#6fe8ff,#a78bfa,#ff78c6) border-box;box-shadow:0 18px 42px #000b,0 0 22px #a855f755}
+.bookSearchPrompt{margin:0;padding:10px 4px;color:#bfb1d2;font-size:.82rem}
+.bookProviderStatus{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:2px 0 12px;color:#ffe6a0;font-size:.72rem}
+.bookProviderStatus span{padding:5px 9px;border:1px solid #d8b4fe55;border-radius:999px;background:#21172e}
+.bookProviderStatus small{color:#bfb1d2}
+.bookTypeahead .bookSuggestionGrid{grid-template-columns:1fr;max-height:none;overflow:visible;margin:0}
+.bookTypeahead .bookSuggestion{grid-template-columns:76px minmax(0,1fr);gap:12px;padding:10px;border-radius:12px}
+.bookTypeahead .bookCoverLink{width:76px}
+.bookTypeahead .bookCover,.bookTypeahead .bookCoverMissing{width:76px;height:112px;object-fit:cover}
+.bookTypeahead .bookSuggestionInfo h3{font-size:1rem}
+.bookTypeahead .bookDescription,.bookTypeahead .bookSubjects{display:none}
+.bookTypeahead .bookMetadata{display:flex;flex-wrap:wrap;gap:5px 9px;color:#c4b5d8;font-size:.72rem}
+.bookTypeahead .bookMetadata span{overflow-wrap:anywhere}
+@media(max-width:600px){.bookTypeahead{padding:9px}.bookTypeahead .bookSuggestion{grid-template-columns:66px minmax(0,1fr)}.bookTypeahead .bookCoverLink,.bookTypeahead .bookCover,.bookTypeahead .bookCoverMissing{width:66px}.bookTypeahead .bookCover,.bookTypeahead .bookCoverMissing{height:98px}}

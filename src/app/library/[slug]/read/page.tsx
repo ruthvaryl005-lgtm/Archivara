@@ -6,6 +6,7 @@ export default async function ReaderPage({ params }: { params: Promise<{ slug: s
   const { slug } = await params;
   const work = await getWorkBySlug(slug);
   if (!work) notFound();
+  const chapters = work.chapters ?? [];
 
   return (
     <main className="readerPage">
@@ -19,13 +20,30 @@ export default async function ReaderPage({ params }: { params: Promise<{ slug: s
         <h1>{work.title}</h1>
         <p className="readerByline">By {work.author}</p>
         <div className="readerRule" />
-        <section className="readerNotice" aria-labelledby="edition-status">
-          <span className="readerSymbol" aria-hidden="true">✧</span>
-          <h2 id="edition-status">The reading text is not available yet.</h2>
-          <p>Archivara has a published catalogue record for this work, but a verified, readable text has not yet been attached. We will not substitute an unverified copy or invent the contents.</p>
-          <p className="readerRights">{work.rights}</p>
-          <Link className="cta" href={`/library/${work.slug}`}>View edition record <span aria-hidden="true">↗</span></Link>
-        </section>
+        {chapters.length > 0 ? (
+          <nav className="readerContents" aria-label="Table of contents">
+            <h2>Contents</h2>
+            <ol>{chapters.map((chapter) => <li key={chapter.position}><a href={`#chapter-${chapter.position}`}>{chapter.title || `Chapter ${chapter.position}`}</a></li>)}</ol>
+          </nav>
+        ) : null}
+        {chapters.length > 0 ? (
+          <div className="readerText">
+            {chapters.map((chapter) => (
+              <section className="readerChapter" id={`chapter-${chapter.position}`} key={chapter.position}>
+                <h2>{chapter.title || `Chapter ${chapter.position}`}</h2>
+                <div className="readerChapterText">{chapter.text}</div>
+              </section>
+            ))}
+          </div>
+        ) : (
+          <section className="readerNotice" aria-labelledby="edition-status">
+            <span className="readerSymbol" aria-hidden="true">✧</span>
+            <h2 id="edition-status">The reading text is not available yet.</h2>
+            <p>Archivara has a catalogue record for this work, but no chapter text has passed the edition's publication and rights-evidence checks. We will not substitute an unverified copy or invent the contents.</p>
+            <p className="readerRights">{work.rights}</p>
+            <Link className="cta" href={`/library/${work.slug}`}>View edition record <span aria-hidden="true">↗</span></Link>
+          </section>
+        )}
         <p className="readerFoot">ARCHIVARA · KNOWLEDGE WITHOUT BORDERS</p>
       </article>
     </main>

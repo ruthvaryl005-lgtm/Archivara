@@ -1,4 +1,5 @@
 import Link from "next/link";
+import "./ai.css";
 import Librarian from "@/components/Librarian";
 export const metadata = { title: "Archivara AI | Intelligent Librarian" };
 export default function AIPage() {

@@ -39,7 +39,7 @@ export default async function ReaderPage({ params }: { params: Promise<{ slug: s
           <section className="readerNotice" aria-labelledby="edition-status">
             <span className="readerSymbol" aria-hidden="true">✧</span>
             <h2 id="edition-status">The reading text is not available yet.</h2>
-            <p>Archivara has a catalogue record for this work, but no chapter text has passed the edition's publication and rights-evidence checks. We will not substitute an unverified copy or invent the contents.</p>
+            <p>Archivara has a catalogue record for this work, but no chapter text has passed the edition&apos;s publication and rights-evidence checks. We will not substitute an unverified copy or invent the contents.</p>
             <p className="readerRights">{work.rights}</p>
             <Link className="cta" href={`/library/${work.slug}`}>View edition record <span aria-hidden="true">↗</span></Link>
           </section>

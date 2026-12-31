@@ -109,7 +109,49 @@ Initial palette:
 
 The interface should feel scholarly, premium, calm, international, and modern. Accent colours should not overwhelm readability.
 
-## 9. Build sequence
+
+## 9. Introduction / welcome page direction
+
+The first page should feel like entering a beautifully curated world library: welcoming, calm, luminous, and quietly inspiring.
+
+### Visual treatment
+- Keep the overall canvas charcoal/graphite, with silver or platinum text.
+- Give the hero area a **soft glowing light-purple / lavender aura**. Use a diffused radial glow behind the main heading, not a harsh neon block.
+- Blend the lavender glow subtly into midnight blue; reserve champagne gold for tiny details such as a divider, emblem, or small accent.
+- Keep the glow behind text and controls so contrast and readability remain strong.
+- Use restrained motion only: a slow, subtle glow or fade-in, with a reduced-motion option.
+- The page must remain elegant on mobile and desktop, with accessible contrast.
+
+Suggested hero copy:
+
+**Eyebrow:** A WORLD OF KNOWLEDGE, OPEN TO YOU
+
+**Headline:** Every book opens a world. Every language brings it closer.
+
+**Welcome message:** Welcome to Archivara — a place to wander through ideas, discover stories across cultures, and explore the knowledge generations have left behind. From timeless classics to overlooked histories, from distant philosophies to new discoveries, there is always another world waiting between the pages.
+
+**Primary action:** Explore the Library
+
+**Secondary action:** Discover What Archivara Is
+
+**Small closing line:** Many voices. Many languages. An ever-growing world of knowledge.
+
+This is original product copy for Archivara, not a quotation.
+
+## 10. Build sequence
+
+1. Confirm this architecture and create the database schema.
+2. Create the Next.js application and establish design tokens/components.
+3. Connect Neon and Prisma using environment variables kept out of Git.
+4. Implement the language registry and core library entities.
+5. Build editorial workflows and a small, rights-cleared sample collection.
+6. Build the introduction page and responsive library experience using the visual direction above.
+7. Build the reader, collections, and search.
+8. Add citations, research tools, and comparisons.
+9. Add audio and AI-assisted features behind clear quality, provenance, privacy, and cost controls.
+10. Test accessibility, right-to-left layouts, scripts, backups, and security before launch.
+
+## 11. Current status
 
 1. Confirm this architecture and create the database schema.
 2. Create the Next.js application and establish design tokens/components.

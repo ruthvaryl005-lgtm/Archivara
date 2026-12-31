@@ -1,4 +1,4 @@
-export type Work = {slug:string;title:string;author:string;language:string;category:string;description:string;rights:string;};
+export type Work = {slug:string;title:string;author:string;language:string;category:string;description:string;rights:string;coverUrl?:string|null;coverSourceUrl?:string|null;};
 export const works: Work[] = [
  {slug:"the-prophet",title:"The Prophet",author:"Kahlil Gibran",language:"English",category:"Philosophy",description:"Poetic reflections on life and human experience.",rights:"Public domain edition — verify source before publication."},
  {slug:"the-art-of-war",title:"The Art of War",author:"Sun Tzu",language:"Chinese",category:"History",description:"An ancient treatise on strategy and leadership.",rights:"Original text is public domain; translation rights vary."},

@@ -94,21 +94,35 @@ Store original-language identity separately from the language of each edition. A
 - Validate uploads and store media outside the relational database.
 - Back up the database and test restoration before production launch.
 
-## 8. Visual identity
+## 8. Visual identity — KRYPTONIX-inspired luminous aesthetic
 
-Use charcoal grey and silver as the foundation, with restrained royal purple, midnight blue, and champagne-gold accents.
+Archivara should use the same visual language as KRYPTONIX-NEXUS: deep obsidian foundations, rich purple surfaces, luminous multicolour gradients, metallic gold shimmer, glowing borders, and restrained sparkle effects. Adapt the system to a welcoming knowledge-library experience rather than copying KRYPTONIX branding or product layouts.
 
-Initial palette:
-- Charcoal: `#17191D`
-- Graphite: `#24282C`
-- Royal purple: `#39305C`
-- Midnight blue: `#263D60`
-- Champagne gold: `#B99A55`
-- Silver: `#AEB4BC`
-- Platinum: `#E8E7E4`
+### Core palette
+- Obsidian black: `#08070C`
+- Deep charcoal-purple: `#15131D`
+- Graphite violet: `#23202E`
+- Muted purple-grey: `#3A364B`
+- Royal lavender: `#C4B5FD`
+- Violet: `#A855F7`
+- Sky blue: `#7DD3FC`
+- Ice blue: `#BAE6FD`
+- Soft pink: `#F5D0FE`
+- Metallic gold: `#C89B3C`
+- Gold highlight: `#E8C97A`
 
-The interface should feel scholarly, premium, calm, international, and modern. Accent colours should not overwhelm readability.
+### Signature effects
+- Animated rainbow gradient borders that transition through warm pink, gold, yellow, green, cyan, and violet.
+- Soft purple and blue ambient glows behind key headings and hero content.
+- Gold foil typography and subtle moving shimmer on selected accents.
+- Luminous gradient card outlines with dark inner surfaces.
+- Occasional tiny twinkling particles/sparkles, used sparingly.
+- Rich layered shadows and subtle gradients rather than flat grey panels.
 
+### Welcome page direction
+The introduction page must immediately communicate warmth, discovery, and wonder. Its hero should have a noticeable but elegant glowing lavender-purple aura, with blue and rainbow light accents around the edges. Use an atmospheric dark background, luminous typography, and an inviting primary action. The glow should be visible—not merely a faint purple tint—but text and controls must remain easy to read.
+
+Use the same visual effects system across the product for selected buttons, feature cards, focus states, and important panels. Keep motion smooth and provide reduced-motion support. Do not animate every element at once.
 
 ## 9. Introduction / welcome page direction
 

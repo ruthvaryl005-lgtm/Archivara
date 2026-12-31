@@ -120,7 +120,7 @@ export async function GET(request: NextRequest) {
 
   return NextResponse.json({
     books,
-    sourceAvailable: openBooks.length > 0 || googleBooks.length > 0,
+    sourceAvailable: (openResult.status === "fulfilled" && openResult.value.ok) || (googleResult.status === "fulfilled" && googleResult.value.ok),
     providers: {
       openLibrary: openResult.status === "fulfilled" && openResult.value.ok,
       googleBooks: googleResult.status === "fulfilled" && googleResult.value.ok,

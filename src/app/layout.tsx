@@ -5,5 +5,5 @@ export const metadata: Metadata = {
   description: "A world of knowledge, open to you.",
 };
 export default function RootLayout({ children }: Readonly<{children: React.ReactNode}>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body>{children}<footer className="siteCredit"><span>ARCHIVARA</span><p>Developed by <strong>Ruth Beryl</strong></p></footer></body></html>;
 }

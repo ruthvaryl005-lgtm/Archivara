@@ -58,3 +58,26 @@ Coverage will be expanded progressively and transparently. A language will not b
 ## Development status
 
 The repository now contains a Next.js application foundation, a sample catalogue, library search/filtering, work detail pages, a reading-room placeholder, and an expanded Prisma schema for languages, editions, contributors, sources, rights, and editorial status. The catalogue is still sample data; database connectivity, authentication, verified full-text content, and production deployment are not yet complete.
+
+## Catalogue engine setup
+
+The library routes use a server-side catalogue service. When `DATABASE_URL` is configured, searches, language filters, categories, and work detail pages read published records from PostgreSQL through Prisma. Without a database connection, the app uses clearly identified preview records so the interface remains inspectable during development.
+
+### Local database workflow
+
+1. Copy `.env.example` to `.env` and add your private Neon PostgreSQL connection string as `DATABASE_URL`.
+2. Install dependencies with `npm install`.
+3. Generate Prisma Client with `npm run db:generate`.
+4. Create and apply the initial development migration with `npm run db:migrate`.
+5. Populate the starter language registry with `npm run db:seed`.
+6. Run the app with `npm run dev`.
+
+Useful commands:
+- `npm run db:validate` — validate the Prisma schema.
+- `npm run db:deploy` — apply committed migrations in deployment environments.
+- `npm run db:studio` — inspect database records locally.
+- `npm run check` — lint, type-check, validate the schema, and build.
+
+The starter language seed is intentionally small. The language table accepts additional BCP 47 tags and script identifiers; it is not a claim that every language has already been populated or fully tested.
+
+Only records with an approved publication status and a published edition are shown in the public catalogue. Each edition must have its own rights and provenance review before full text is released. Do not mark a record published merely to make it appear in the catalogue.

@@ -1,12 +1,31 @@
 import { NextRequest, NextResponse } from "next/server";
 
+const MAX_BODY_BYTES = 16_000;
+const MAX_MESSAGE_CHARS = 4_000;
+
 export async function POST(request: NextRequest) {
   if (!process.env.GEMINI_API_KEY) return NextResponse.json({ error: "Archivara AI is not configured yet." }, { status: 503 });
-  if (Number(request.headers.get("content-length") || 0) > 16000) return NextResponse.json({ error: "Message too large." }, { status: 413 });
+  const declaredLength = Number(request.headers.get("content-length") || 0);
+  if (declaredLength > MAX_BODY_BYTES) return NextResponse.json({ error: "Message too large." }, { status: 413 });
+
+  let rawBody: string;
+  try {
+    rawBody = await request.text();
+  } catch {
+    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  }
+  if (new TextEncoder().encode(rawBody).byteLength > MAX_BODY_BYTES) {
+    return NextResponse.json({ error: "Message too large." }, { status: 413 });
+  }
+
   let body: { message?: unknown };
-  try { body = await request.json(); } catch { return NextResponse.json({ error: "Invalid request." }, { status: 400 }); }
-  const message = typeof body.message === "string" ? body.message.trim().slice(0, 4000) : "";
+  try { body = JSON.parse(rawBody) as { message?: unknown }; }
+  catch { return NextResponse.json({ error: "Invalid request." }, { status: 400 }); }
+
+  const message = typeof body.message === "string" ? body.message.trim() : "";
   if (!message) return NextResponse.json({ error: "Enter a question." }, { status: 400 });
+  if (message.length > MAX_MESSAGE_CHARS) return NextResponse.json({ error: "Please keep your question under 4,000 characters." }, { status: 413 });
+
   const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
   if (!/^[a-zA-Z0-9._-]+$/.test(model)) return NextResponse.json({ error: "Invalid model configuration." }, { status: 503 });
   try {

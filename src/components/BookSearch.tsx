@@ -16,6 +16,17 @@ type SearchResponse = {
 };
 type Props = { initialQuery?: string };
 
+function BookCover({ book }: { book: BookSuggestion }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <a className="bookCoverLink" href={book.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`View ${book.title} at ${book.provider}`}>
+      {book.coverUrl && !failed
+        ? <Image className="bookCover" src={book.coverUrl} alt={`Cover of ${book.title}`} width={400} height={600} unoptimized onError={() => setFailed(true)} />
+        : <span className="bookCoverMissing"><span aria-hidden="true">✧</span><small>Cover unavailable</small></span>}
+    </a>
+  );
+}
+
 export default function BookSearch({ initialQuery = "" }: Props) {
   const [query, setQuery] = useState(initialQuery);
   const [books, setBooks] = useState<BookSuggestion[]>([]);
@@ -113,11 +124,7 @@ export default function BookSearch({ initialQuery = "" }: Props) {
             <div className="bookSuggestionGrid">
               {books.map(book => (
                 <article className="bookSuggestion" key={book.key}>
-                  <a className="bookCoverLink" href={book.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`View ${book.title} at ${book.provider}`}>
-                    {book.coverUrl
-                      ? <Image className="bookCover" src={book.coverUrl} alt={`Cover of ${book.title}`} width={400} height={600} unoptimized />
-                      : <span className="bookCoverMissing"><span aria-hidden="true">✧</span><small>Cover unavailable</small></span>}
-                  </a>
+                  <BookCover book={book} />
                   <div className="bookSuggestionInfo">
                     <h3 dir="auto"><a href={book.sourceUrl} target="_blank" rel="noopener noreferrer">{book.title}</a></h3>
                     <p dir="auto">{book.authors.join(", ") || "Author not listed"}</p>

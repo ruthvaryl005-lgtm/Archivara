@@ -1,12 +1,42 @@
 import Link from "next/link";
-import {works,languages,categories} from "@/lib/catalog";
-type Params = Promise<{q?:string;language?:string;category?:string}>;
-export default async function Library({searchParams}:{searchParams:Params}){
- const p=await searchParams;
- const rawQuery=typeof p.q==="string"?p.q.slice(0,200):"";
- const language=typeof p.language==="string"?p.language:"";
- const category=typeof p.category==="string"?p.category:"";
- const q=rawQuery.trim().toLocaleLowerCase();
- const found=works.filter(w=>(!q||[w.title,w.author,w.description].join(" ").toLocaleLowerCase().includes(q))&&(!language||w.language===language)&&(!category||w.category===category));
- return <main className="library"><header className="nav"><Link className="brand" href="/">✧ ARCHIVARA</Link><Link href="/">Home</Link></header><section className="libraryInner"><p className="eyebrow">✧ &nbsp; ARCHIVARA — THE GLOBAL COLLECTION &nbsp; ✧</p><h1>Explore the library.</h1><p>Discover ideas across languages and generations. This preview uses sample records, not a live catalogue.</p><form className="filters" action="/library" role="search"><label>Search<input type="search" maxLength={200} name="q" defaultValue={rawQuery} placeholder="Title, author or topic"/></label><label>Language<select name="language" defaultValue={language}><option value="">All languages</option>{languages.map(l=><option key={l}>{l}</option>)}</select></label><label>Category<select name="category" defaultValue={category}><option value="">All categories</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label><button type="submit">Explore</button><Link href="/library">Clear</Link></form><p aria-live="polite">{found.length} {found.length===1?"result":"results"}</p><div className="cards" aria-label="Matching works">{found.map(w=><article key={w.slug}><p className="eyebrow">{w.category} · {w.language}</p><h2><Link href={`/library/${w.slug}`}>{w.title} ↗</Link></h2><p>{w.author}</p><p>{w.description}</p></article>)}</div>{!found.length&&<p>No matching works. Try another search or clear the filters.</p>}</section></main>;
+import { getCatalogue, getCategoryOptions, getLanguageOptions } from "@/lib/catalogue";
+
+type Params = Promise<{ q?: string; language?: string; category?: string }>;
+
+export default async function Library({ searchParams }: { searchParams: Params }) {
+  const params = await searchParams;
+  const query = typeof params.q === "string" ? params.q.slice(0, 200).trim() : "";
+  const language = typeof params.language === "string" ? params.language : "";
+  const category = typeof params.category === "string" ? params.category : "";
+  const [found, languages, categories] = await Promise.all([
+    getCatalogue({ query, language, category }),
+    getLanguageOptions(),
+    getCategoryOptions(),
+  ]);
+
+  return (
+    <main className="library">
+      <header className="nav"><Link className="brand" href="/">✧ ARCHIVARA</Link><Link href="/">Home</Link></header>
+      <section className="libraryInner">
+        <p className="eyebrow">✧ &nbsp; ARCHIVARA — THE GLOBAL COLLECTION &nbsp; ✧</p>
+        <h1>Explore the library.</h1>
+        <p>Discover ideas across languages and generations. Published catalogue records appear here as they are reviewed.</p>
+        <form className="filters" action="/library" role="search">
+          <label>Search<input type="search" maxLength={200} name="q" defaultValue={query} placeholder="Title, author or topic" /></label>
+          <label>Language<select name="language" defaultValue={language}><option value="">All languages</option>{languages.map((item) => <option key={item.tag} value={item.tag}>{item.name}{item.nativeName && item.nativeName !== item.name ? ` · ${item.nativeName}` : ""}</option>)}</select></label>
+          <label>Category<select name="category" defaultValue={category}><option value="">All categories</option>{categories.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
+          <button type="submit">Explore</button><Link href="/library">Clear</Link>
+        </form>
+        <p aria-live="polite">{found.length} {found.length === 1 ? "result" : "results"}</p>
+        <div className="cards" aria-label="Matching works">
+          {found.map((work) => <article key={work.slug}>
+            <p className="eyebrow">{work.category} · {work.language}</p>
+            <h2><Link href={`/library/${work.slug}`}>{work.title} ↗</Link></h2>
+            <p>{work.author}</p><p>{work.description}</p>
+          </article>)}
+        </div>
+        {!found.length && <p>No published records match these filters. Try another search or clear the filters.</p>}
+      </section>
+    </main>
+  );
 }

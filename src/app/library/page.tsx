@@ -24,7 +24,7 @@ export default async function Library({ searchParams }: { searchParams: Params }
         <h1>Explore the library.</h1>
         <p>Discover ideas across languages and generations. Published catalogue records appear here as they are reviewed.</p>
         <form className="filters" action="/library" role="search">
-          <BookSearch initialQuery={query} />
+          <BookSearch key={query} initialQuery={query} />
           <label>Language<select name="language" defaultValue={language}><option value="">All languages</option>{languages.map((item) => <option key={item.tag} value={item.tag}>{item.name}{item.nativeName && item.nativeName !== item.name ? ` · ${item.nativeName}` : ""}</option>)}</select></label>
           <label>Category<select name="category" defaultValue={category}><option value="">All categories</option>{categories.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
           <button type="submit">Explore</button><Link href="/library">Clear</Link>

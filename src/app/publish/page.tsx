@@ -50,7 +50,7 @@ export default function PublishPage() {
         <p>Archivara will not publish a book simply because someone uploads a file. Every public edition must have a clear rights basis, accurate contributor credits, a source record and an editorial approval. We will never sell a reader access to a work we do not have permission to distribute.</p>
         <Link className="cta" href="/library">Explore the global collection ↗</Link>
       </section>
-      <footer><span>ARCHIVARA</span><p>The world's knowledge, preserved.</p></footer>
+      <footer><span>ARCHIVARA</span><p>The world&apos;s knowledge, preserved.</p></footer>
     </main>
   );
 }

@@ -78,6 +78,8 @@ model Edition {
   publicationYear Int?
   isbn            String?
   summary         String? @db.Text
+  coverUrl        String?
+  coverSourceUrl  String?
   status          PublicationStatus @default(DRAFT)
   work            Work @relation(fields: [workId], references: [id], onDelete: Cascade)
   language        Language @relation(fields: [languageTag], references: [tag], onDelete: Restrict)

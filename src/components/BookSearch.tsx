@@ -14,23 +14,39 @@ type BookSuggestion = {
   sourceUrl: string;
 };
 
-export default function BookSearch() {
-  const [query, setQuery] = useState("");
+type Props = { initialQuery?: string };
+
+export default function BookSearch({ initialQuery = "" }: Props) {
+  const [query, setQuery] = useState(initialQuery);
   const [books, setBooks] = useState<BookSuggestion[]>([]);
   const [loading, setLoading] = useState(false);
   const [searched, setSearched] = useState(false);
 
   useEffect(() => {
     const clean = query.trim();
-    if (clean.length < 2) return;
+    if (clean.length < 2) {
+      setBooks([]);
+      setSearched(false);
+      setLoading(false);
+      return;
+    }
+
     const controller = new AbortController();
     const timer = window.setTimeout(async () => {
       setLoading(true);
+      setBooks([]);
+      setSearched(false);
       try {
-        const response = await fetch(`/api/books/search?q=${encodeURIComponent(clean)}`, { signal: controller.signal });
-        const data = await response.json() as { books?: BookSuggestion[] };
-        setBooks(data.books ?? []);
-        setSearched(true);
+        const response = await fetch(`/api/books/search?q=${encodeURIComponent(clean)}`, {
+          signal: controller.signal,
+          headers: { Accept: "application/json" },
+        });
+        if (!response.ok) throw new Error("Book search is temporarily unavailable");
+        const data = await response.json() as { books?: BookSuggestion[]; sourceAvailable?: boolean };
+        if (!controller.signal.aborted) {
+          setBooks(Array.isArray(data.books) ? data.books : []);
+          setSearched(true);
+        }
       } catch {
         if (!controller.signal.aborted) {
           setBooks([]);
@@ -39,7 +55,8 @@ export default function BookSearch() {
       } finally {
         if (!controller.signal.aborted) setLoading(false);
       }
-    }, 300);
+    }, 180);
+
     return () => {
       window.clearTimeout(timer);
       controller.abort();
@@ -47,39 +64,31 @@ export default function BookSearch() {
   }, [query]);
 
   return (
-    <section className="bookDiscovery" aria-labelledby="book-discovery-title">
-      <div className="bookDiscoveryHeading">
-        <p className="eyebrow">✧ VISUAL BOOK DISCOVERY</p>
-        <h2 id="book-discovery-title">Find your next read.</h2>
-        <p>Search international book records and preview available cover artwork.</p>
-      </div>
-      <label className="bookSearchLabel" htmlFor="book-cover-search">Search by book title or author</label>
-      <input
-        id="book-cover-search"
-        className="bookSearchInput"
-        type="search"
-        value={query}
-        onChange={(event) => {
-          const nextQuery = event.target.value;
-          setQuery(nextQuery);
-          if (nextQuery.trim().length < 2) {
-            setBooks([]);
-            setSearched(false);
-            setLoading(false);
-          }
-        }}
-        maxLength={120}
-        placeholder="Try a title, author or subject…"
-        autoComplete="off"
-      />
-      {loading && <p className="bookSearchStatus" role="status">Finding book suggestions…</p>}
-      {!loading && searched && books.length === 0 && <p className="bookSearchStatus">No suggestions found right now. Try another spelling or title.</p>}
-      {books.length > 0 && (
-        <>
-          <p className="bookSearchStatus" aria-live="polite">{books.length} suggestions from Open Library</p>
+    <div className="bookSearchField">
+      <label htmlFor="book-cover-search">Search title, author or topic
+        <input
+          id="book-cover-search"
+          className="bookSearchInput"
+          type="search"
+          name="q"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          maxLength={120}
+          placeholder="Start typing a book or author…"
+          autoComplete="off"
+          aria-controls="book-typeahead-results"
+          aria-expanded={books.length > 0 || loading}
+        />
+      </label>
+      <div id="book-typeahead-results" className="bookTypeahead" aria-live="polite">
+        {query.trim().length >= 2 && loading && <p className="bookSearchStatus" role="status">Searching book collections…</p>}
+        {query.trim().length >= 2 && !loading && searched && books.length === 0 && (
+          <p className="bookSearchStatus">No suggestions found. Try another title or spelling.</p>
+        )}
+        {books.length > 0 && (
           <div className="bookSuggestionGrid">
             {books.map((book) => (
-              <article className="bookSuggestion" key={book.key || book.title}>
+              <article className="bookSuggestion" key={book.key || `${book.title}-${book.year ?? "unknown"}`}>
                 <Link className="bookCoverLink" href={book.sourceUrl} target="_blank" rel="noreferrer" aria-label={`View ${book.title} at Open Library`}>
                   {book.coverUrl ? (
                     <Image className="bookCover" src={book.coverUrl} alt={`Cover of ${book.title}`} width={400} height={600} unoptimized />
@@ -92,13 +101,13 @@ export default function BookSearch() {
                   <p>{book.authors.join(", ") || "Author not listed"}</p>
                   {book.year && <span>{book.year}</span>}
                   {book.editionCount > 0 && <span>{book.editionCount} recorded editions</span>}
-                  <small>Cover and bibliographic record: Open Library</small>
+                  <small>Book record: Open Library</small>
                 </div>
               </article>
             ))}
           </div>
-        </>
-      )}
-    </section>
+        )}
+      </div>
+    </div>
   );
 }

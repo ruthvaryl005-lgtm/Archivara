@@ -97,7 +97,6 @@ export default function BookSearch({ initialQuery = "" }: Props) {
         placeholder="Type a title, author, ISBN or topic in any supported script…"
         autoComplete="off"
         aria-controls="book-typeahead-results"
-        aria-expanded={loading || searched}
         aria-describedby="book-search-help"
       />
       <p className="bookSearchHint" id="book-search-help">

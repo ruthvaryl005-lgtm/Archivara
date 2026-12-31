@@ -31,15 +31,15 @@ export async function GET(request: NextRequest) {
     const books = (data.docs ?? []).slice(0, 8).map((book) => {
       const sourcePath = typeof book.key === "string" && /^\\/works\\/OL\\d+W$/.test(book.key) ? book.key : null;
       const coverId = Number.isInteger(book.cover_i) && (book.cover_i ?? 0) > 0 ? book.cover_i : null;
-      return ({
-      key: sourcePath ?? "",
-      title: book.title ?? "Untitled work",
-      authors: (book.author_name ?? []).slice(0, 3),
-      year: book.first_publish_year ?? null,
-      editionCount: book.edition_count ?? 0,
-      coverUrl: coverId ? `https://covers.openlibrary.org/b/id/${coverId}-M.jpg` : null,
-      sourceUrl: sourcePath ? `https://openlibrary.org${sourcePath}` : "https://openlibrary.org",
-    });
+      return {
+        key: sourcePath ?? "",
+        title: book.title ?? "Untitled work",
+        authors: (book.author_name ?? []).slice(0, 3),
+        year: book.first_publish_year ?? null,
+        editionCount: book.edition_count ?? 0,
+        coverUrl: coverId ? `https://covers.openlibrary.org/b/id/${coverId}-M.jpg` : null,
+        sourceUrl: sourcePath ? `https://openlibrary.org${sourcePath}` : "https://openlibrary.org",
+      };
     });
     return NextResponse.json({ books, sourceAvailable: true }, {
       headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" },

@@ -16,9 +16,9 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
       <article className="workDetail">
         <div className="workHero">
           <p className="eyebrow">{work.category} · {work.language}</p>
-          <h1>{work.title}</h1>
+          <div className="workHeroLayout">{work.coverUrl ? <figure className="workCoverFigure"><img src={work.coverUrl} alt={`Cover of ${work.title}`} /><figcaption>{work.coverSourceUrl ? <a href={work.coverSourceUrl} target="_blank" rel="noreferrer">Cover source</a> : "Edition cover"}</figcaption></figure> : null}<div className="workHeroText"><h1>{work.title}</h1>
           <p className="workAuthor">A work by {work.author}</p>
-          <p className="workDescription">{work.description}</p>
+          <p className="workDescription">{work.description}</p></div></div>
           <div className="workActions">
             <Link className="cta" href={`/library/${work.slug}/read`}>Open reader <span aria-hidden="true">↗</span></Link>
             <Link className="secondaryLink" href="/library">Return to collection</Link>

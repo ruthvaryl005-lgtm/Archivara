@@ -40,11 +40,12 @@ function mapWork(record: {
   editions: {
     title: string;
     language: { name: string };
-    rights: { status: string } | null;
+    rights: { status: string; licenseUrl: string | null; evidenceUrl: string | null; verifiedAt: Date | null } | null;
     coverUrl: string | null;
     coverSourceUrl: string | null;
     priceCents: number | null;
     currency: string;
+    chapters: { position: number; title: string | null; text: string | null }[];
   }[];
   learningResources: {
     id: string;
@@ -59,6 +60,12 @@ function mapWork(record: {
   }[];
 }): Work {
   const edition = record.editions[0];
+  const rights = edition?.rights;
+  const rightsEvidenceVerified = !!rights?.verifiedAt && (
+    (rights.status === "PUBLIC_DOMAIN" && !!rights.evidenceUrl) ||
+    (rights.status === "OPEN_LICENSE" && !!rights.licenseUrl) ||
+    (rights.status === "PERMISSION_GRANTED" && !!rights.evidenceUrl)
+  );
   return {
     slug: record.slug,
     title: edition?.title || record.title,
@@ -66,18 +73,23 @@ function mapWork(record: {
     language: edition?.language.name ?? "Language not recorded",
     category: record.category,
     description: record.description ?? "No description has been added yet.",
-    rights: edition?.rights?.status ?? "Rights status unverified",
+    rights: rights?.status ?? "Rights status unverified",
     coverUrl: edition?.coverUrl,
     coverSourceUrl: edition?.coverSourceUrl,
     priceCents: edition?.priceCents,
     currency: edition?.currency,
     resources: record.learningResources,
+    chapters: rightsEvidenceVerified ? edition?.chapters.filter((chapter): chapter is { position: number; title: string | null; text: string } => !!chapter.text?.trim()) : [],
   };
 }
 
 const publishedEditionInclude = {
   where: { status: "PUBLISHED" as const },
-  include: { language: true, rights: true },
+  include: {
+    language: true,
+    rights: true,
+    chapters: { orderBy: { position: "asc" as const } },
+  },
   orderBy: { createdAt: "asc" as const },
   take: 1,
 };

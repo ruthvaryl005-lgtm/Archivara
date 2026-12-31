@@ -54,6 +54,7 @@ model Work {
   title           String
   originalTitle   String?
   description     String? @db.Text
+  category        String @default("Uncategorized")
   originalLanguageTag String?
   publicationYear Int?
   status          PublicationStatus @default(DRAFT)

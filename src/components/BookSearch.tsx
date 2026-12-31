@@ -93,9 +93,6 @@ export default function BookSearch({ initialQuery = "" }: Props) {
         Suggestions appear as you type. Search original-language titles, author names, ISBNs or subjects across Open Library and Google Books.
       </p>
       <div id="book-typeahead-results" className="bookTypeahead" aria-live="polite">
-        {query.trim().length < 2 && (
-          <p className="bookSearchPrompt">Start with at least two characters to see live book suggestions.</p>
-        )}
         {query.trim().length >= 2 && loading && (
           <p className="bookSearchStatus" role="status">Searching Open Library and Google Books…</p>
         )}

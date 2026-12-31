@@ -167,7 +167,7 @@ export async function getWorkBySlug(slug: string): Promise<Work | null> {
         learningResources: approvedLearningResources,
       },
     });
-    if (!record || !record.editions.length) return preview;
+    if (!record || !record.editions.length) return null;
     return mapWork(record);
   } catch {
     reportCatalogueFallback("the selected work");

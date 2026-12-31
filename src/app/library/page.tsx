@@ -1,0 +1,9 @@
+import Link from "next/link";
+import {works,languages,categories} from "@/lib/catalog";
+type Params = Promise<{q?:string;language?:string;category?:string}>;
+export default async function Library({searchParams}:{searchParams:Params}){
+ const p=await searchParams;
+ const q=(p.q??"").trim().toLocaleLowerCase();
+ const found=works.filter(w=>(!q||[w.title,w.author,w.description].join(" ").toLocaleLowerCase().includes(q))&&(!p.language||w.language===p.language)&&(!p.category||w.category===p.category));
+ return <main className="library"><header className="nav"><Link className="brand" href="/">✧ ARCHIVARA</Link><Link href="/">Home</Link></header><section className="libraryInner"><p className="eyebrow">THE GLOBAL COLLECTION / PREVIEW</p><h1>Explore the library.</h1><p>Discover ideas across languages and generations. This preview uses sample records, not a live catalogue.</p><form className="filters"><label>Search<input name="q" defaultValue={p.q} placeholder="Title, author or topic"/></label><label>Language<select name="language" defaultValue={p.language??""}><option value="">All languages</option>{languages.map(l=><option key={l}>{l}</option>)}</select></label><label>Category<select name="category" defaultValue={p.category??""}><option value="">All categories</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label><button type="submit">Explore</button><Link href="/library">Clear</Link></form><p aria-live="polite">{found.length} {found.length===1?"result":"results"}</p><div className="cards">{found.map(w=><article key={w.slug}><p className="eyebrow">{w.category} · {w.language}</p><h2><Link href={`/library/${w.slug}`}>{w.title} ↗</Link></h2><p>{w.author}</p><p>{w.description}</p></article>)}</div>{!found.length&&<p>No matching works. Try another search or clear the filters.</p>}</section></main>;
+}

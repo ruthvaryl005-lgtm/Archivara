@@ -31,10 +31,11 @@ export default async function Library({ searchParams }: { searchParams: Params }
         </form>
         <p aria-live="polite">{found.length} {found.length === 1 ? "result" : "results"}</p>
         <div className="cards" aria-label="Matching works">
-          {found.map((work) => <article key={work.slug}>
-            <p className="eyebrow">{work.category} · {work.language}</p>
+          {found.map((work) => <article className="catalogueCard" key={work.slug}>
+            {work.coverUrl ? <div className="catalogueCardCover">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={work.coverUrl} alt={`Cover of ${work.title}`} loading="lazy" /></div> : <div className="catalogueCardCover catalogueCardCoverMissing" aria-label="Cover unavailable">✧</div>}
+            <div className="catalogueCardInfo"><p className="eyebrow">{work.category} · {work.language}</p>
             <h2><Link href={`/library/${work.slug}`}>{work.title} ↗</Link></h2>
-            <p>{work.author}</p><p>{work.description}</p>
+            <p>{work.author}</p><p>{work.description}</p></div>
           </article>)}
         </div>
         {!found.length && <p>No published records match these filters. Try another search or clear the filters.</p>}

@@ -105,6 +105,7 @@ model Edition {
   sourceEdition   Edition? @relation("EditionLineage", fields: [sourceEditionId], references: [id], onDelete: SetNull)
   derivedEditions Edition[] @relation("EditionLineage")
   chapters        Chapter[]
+  learningResources LearningResource[]
   rights          RightsRecord?
   sources         EditionSource[]
   createdAt       DateTime @default(now())

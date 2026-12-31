@@ -212,3 +212,13 @@ footer{border-top:1px solid #a855f766;box-shadow:0 -5px 24px #a855f722}footer>sp
 .bookTypeahead .bookMetadata{display:flex;flex-wrap:wrap;gap:5px 9px;color:#c4b5d8;font-size:.72rem}
 .bookTypeahead .bookMetadata span{overflow-wrap:anywhere}
 @media(max-width:600px){.bookTypeahead{padding:9px}.bookTypeahead .bookSuggestion{grid-template-columns:66px minmax(0,1fr)}.bookTypeahead .bookCoverLink,.bookTypeahead .bookCover,.bookTypeahead .bookCoverMissing{width:66px}.bookTypeahead .bookCover,.bookTypeahead .bookCoverMissing{height:98px}}
+
+
+/* Technology and computing discovery topics */
+.technologyDiscovery{max-width:1180px;margin:0 auto;padding:0 clamp(20px,6vw,80px) 100px}
+.technologyDiscovery h2{font-family:Georgia,serif;font-size:clamp(1.9rem,4vw,3rem);font-weight:400;background:var(--spectrum);background-clip:text;color:transparent}
+.technologyDiscovery>p:not(.eyebrow){max-width:760px;color:var(--muted);line-height:1.75}
+.technologyTopicGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:26px}
+.technologyTopicGrid a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 16px;border:1px solid transparent;border-radius:13px;background:linear-gradient(#120e19,#120e19) padding-box,conic-gradient(from var(--orbit),#ff78c6,#ffc66b,#fff09b,#a9f2a1,#6fe8ff,#a78bfa,#ff78c6) border-box;color:#eee4fa;text-decoration:none;box-shadow:0 0 14px #a855f722;transition:transform .2s ease,box-shadow .2s ease}
+.technologyTopicGrid a span{color:#ffe6a0}
+.technologyTopicGrid a:hover,.technologyTopicGrid a:focus-visible{transform:translateY(-2px);box-shadow:0 0 22px #a855f766;outline:2px solid #ffe6a0;outline-offset:2px}

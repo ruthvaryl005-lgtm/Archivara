@@ -18,7 +18,7 @@ export default async function Library({ searchParams }: { searchParams: Params }
 
   return (
     <main className="library">
-      <header className="nav"><Link className="brand" href="/">✧ ARCHIVARA</Link><nav><Link href="/publish">Publish with us</Link><Link href="/">Home</Link></nav></header>
+      <header className="nav"><Link className="brand" href="/">✧ ARCHIVARA</Link><nav><Link href="/publish">Publish with us</Link><Link href="/studio">Studio</Link><Link href="/">Home</Link></nav></header>
       <section className="libraryInner">
         <p className="eyebrow">✧ &nbsp; ARCHIVARA — THE GLOBAL COLLECTION &nbsp; ✧</p>
         <h1>Explore the library.</h1>

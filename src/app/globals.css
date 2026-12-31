@@ -75,3 +75,11 @@ footer{border-top:1px solid #a855f766;box-shadow:0 -5px 24px #a855f722}footer>sp
 .bookSuggestionInfo>small{display:block;margin-top:12px;color:#a99bbd;font-size:.67rem;line-height:1.4}
 @media(max-width:420px){.bookSuggestion{grid-template-columns:82px minmax(0,1fr);gap:12px}.bookCoverLink{width:82px}.bookCover,.bookCoverMissing{height:125px}}
 @media(prefers-reduced-motion:reduce){.bookDiscovery,.bookSuggestion{animation:none}}
+
+
+.workHeroLayout{display:flex;align-items:flex-start;gap:clamp(22px,5vw,52px);margin-top:24px}
+.workHeroText{min-width:0;flex:1}.workHeroText h1{margin-top:0}
+.workCoverFigure{flex:0 0 clamp(130px,22vw,210px);margin:0;text-align:center}
+.workCoverFigure img{display:block;width:100%;max-height:310px;object-fit:contain;border-radius:10px;box-shadow:0 12px 32px #000a,0 0 24px #a855f744}
+.workCoverFigure figcaption{margin-top:10px;color:#d8b4fe;font-size:.75rem}.workCoverFigure figcaption a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){.workHeroLayout{flex-direction:column}.workCoverFigure{width:145px;flex-basis:auto}.workCoverFigure img{max-height:220px}}

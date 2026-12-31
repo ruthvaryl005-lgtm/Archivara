@@ -36,7 +36,7 @@ export default async function Library({ searchParams }: { searchParams: Params }
             {work.coverUrl ? <div className="catalogueCardCover"><Image src={work.coverUrl} alt={`Cover of ${work.title}`} width={400} height={600} unoptimized /></div> : <div className="catalogueCardCover catalogueCardCoverMissing" aria-label="Cover unavailable">✧</div>}
             <div className="catalogueCardInfo"><p className="eyebrow">{work.category} · {work.language}</p>
             <h2><Link href={`/library/${work.slug}`}>{work.title} ↗</Link></h2>
-            <p>{work.author}</p><p>{work.description}</p></div>
+            <p>{work.author}</p><p>{work.description}</p>{work.priceCents != null && <p className="editionPrice">{(work.priceCents / 100).toLocaleString("en-US", { style: "currency", currency: work.currency || "USD" })}</p>}</div>
           </article>)}
         </div>
         {!found.length && <p>No published records match these filters. Try another search or clear the filters.</p>}

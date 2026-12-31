@@ -1,10 +1,10 @@
 import Link from "next/link";
 
 const tiers = [
-  { name: "Short reads", price: "$0.99–$2.99", detail: "Short stories, essays, poetry collections and compact guides." },
-  { name: "Standard books", price: "$3.99–$6.99", detail: "Novels, biographies, general non-fiction and complete digital editions." },
-  { name: "Specialist editions", price: "$7.99–$12.99", detail: "Research-led, illustrated, annotated or substantial specialist works." },
-  { name: "Audiobooks", price: "$4.99–$14.99", detail: "Professionally narrated editions, priced separately from the ebook." },
+  { name: "Short reads", recommended: "$1.99", range: "$0.99–$2.99", detail: "Short stories, essays, poetry collections and compact guides." },
+  { name: "Standard books", recommended: "$4.99", range: "$3.99–$6.99", detail: "Novels, biographies, general non-fiction and complete digital editions." },
+  { name: "Specialist editions", recommended: "$9.99", range: "$7.99–$12.99", detail: "Research-led, illustrated, annotated or substantial specialist works." },
+  { name: "Audiobooks", recommended: "$8.99", range: "$4.99–$14.99", detail: "Professionally narrated editions, priced separately from the ebook." },
 ];
 
 export default function PublishPage() {
@@ -22,7 +22,7 @@ export default function PublishPage() {
         <h2>Fair prices. Global reach.</h2>
         <p className="publishLead">Suggested USD retail ranges for digital editions. A publisher will choose the final price for each eligible edition; these are guidance, not automatic charges.</p>
         <div className="priceGrid">
-          {tiers.map((tier) => <article className="priceCard" key={tier.name}><h3>{tier.name}</h3><strong>{tier.price}</strong><p>{tier.detail}</p></article>)}
+          {tiers.map((tier) => <article className="priceCard" key={tier.name}><h3>{tier.name}</h3><strong>{tier.recommended}</strong><small>Suggested price · typical range {tier.range}</small><p>{tier.detail}</p></article>)}
         </div>
         <div className="pricingPrinciples">
           <h3>Archivara pricing principles</h3>

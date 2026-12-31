@@ -57,7 +57,7 @@ Coverage will be expanded progressively and transparently. A language will not b
 
 ## Development status
 
-The repository contains the Next.js 16 application, cover-based external book discovery, a catalogue service with preview fallback, edition detail pages, a publisher pricing desk, and an Archivara Studio experience for rights-reviewed audio and video resources. The Render deployment runs in preview mode until the Neon database is connected. Authentication, checkout, verified full-text content, and publisher payouts are not yet enabled.
+The repository contains the Next.js 16 application, cover-based external book discovery, a catalogue service with preview fallback, edition detail pages, a publisher pricing desk, and an Archivara Studio experience for rights-reviewed audio and video resources. The Render deployment runs in preview mode until the Neon database is connected. Authentication, publisher onboarding, checkout, verified full-text content, and publisher payouts are not yet enabled. The catalogue now fetches chapter text only for an individual reader request, rather than including full chapters in global catalogue results.
 
 ## Catalogue engine setup
 
@@ -93,7 +93,7 @@ Suggested starting retail ranges (USD):
 - Specialist editions: $7.99–$12.99
 - Audiobook editions: $4.99–$14.99
 
-These are planning guidelines, not automatic prices or a guarantee of market demand. Public-domain source texts should remain freely accessible where possible. New translations, annotations, recordings, and other derivative editions require their own rights review. Payment processing, publisher identity verification, refunds, taxes, revenue shares, and payout controls must be implemented before sales are enabled.
+These are planning guidelines, not automatic prices or a guarantee of market demand. Public-domain source texts should remain freely accessible where possible. New translations, annotations, recordings, and other derivative editions require their own rights review. Payment processing, publisher identity verification, refunds, taxes, revenue shares, and payout controls must be implemented before sales are enabled. See docs/EDITORIAL_POLICY.md for the minimum rights, onboarding, ledger and payout controls.
 
 The Prisma schema includes a `PublisherSubmission` model for future editorial intake. The live site does not yet accept or store submissions because a database, secure publisher accounts, and manuscript storage are not configured.
 

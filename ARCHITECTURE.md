@@ -12,10 +12,10 @@ It is not merely a dictionary or a machine-translation app. It must preserve the
 
 ## 2. Technology foundation
 
-- **Web framework:** Next.js
+- **Web framework:** Next.js 16
 - **UI:** React and CSS design system
 - **Database:** Neon (managed PostgreSQL)
-- **Data access:** Prisma
+- **Data access:** Prisma ORM 7 with the PostgreSQL driver adapter
 - **File and media storage:** Select an object-storage provider during implementation; do not store large book files or audio blobs directly in PostgreSQL.
 - **Search:** Start with PostgreSQL for structured and basic text search. Evaluate a dedicated multilingual search service when real content and language coverage justify it.
 - **AI and translation providers:** Provider-neutral integration; choose only after evaluating quality, privacy, availability, and cost.

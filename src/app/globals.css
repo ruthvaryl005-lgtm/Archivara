@@ -104,7 +104,7 @@ footer{border-top:1px solid #a855f766;box-shadow:0 -5px 24px #a855f722}footer>sp
 .publishSection h2{font:400 clamp(2rem,5vw,3.4rem) Georgia,serif;color:#f5e8ff;margin:16px 0}
 .priceGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:28px}
 .priceCard{padding:24px;border:1px solid transparent;border-radius:18px;background:linear-gradient(145deg,#21172e,#100d19) padding-box,conic-gradient(from var(--orbit),#ff78c6,#ffc66b,#fff09b,#a9f2a1,#6fe8ff,#a78bfa,#ff78c6) border-box;box-shadow:0 0 20px #a855f733;animation:orbit 16s linear infinite}
-.priceCard h3{font:400 1.25rem Georgia,serif;color:#f5e8ff}.priceCard strong{display:block;margin:16px 0;background:var(--gold);background-clip:text;color:transparent;font-size:1.55rem}.priceCard p,.pricingPrinciples li{color:var(--muted);line-height:1.7}
+.priceCard h3{font:400 1.25rem Georgia,serif;color:#f5e8ff}.priceCard strong{display:block;margin:16px 0;background:var(--gold);background-clip:text;color:transparent;font-size:1.55rem}.priceCard small{display:block;color:#c4b5fd;font-size:.75rem;letter-spacing:.02em}.priceCard p,.pricingPrinciples li{color:var(--muted);line-height:1.7}
 .pricingPrinciples{margin-top:24px;padding:26px;border:1px solid #a78bfa66;border-radius:20px;background:#100d19}.pricingPrinciples h3,.publishNotice h2{color:#ffe6a0}.pricingPrinciples li{margin:8px 0}
 .publishSteps .cards{margin-top:26px}.publishSteps .cards article{min-height:180px}
 .publishNotice{padding-top:40px;border-top:1px solid #a855f755}

@@ -22,12 +22,7 @@ export default function BookSearch() {
 
   useEffect(() => {
     const clean = query.trim();
-    if (clean.length < 2) {
-      setBooks([]);
-      setSearched(false);
-      setLoading(false);
-      return;
-    }
+    if (clean.length < 2) return;
     const controller = new AbortController();
     const timer = window.setTimeout(async () => {
       setLoading(true);
@@ -64,7 +59,15 @@ export default function BookSearch() {
         className="bookSearchInput"
         type="search"
         value={query}
-        onChange={(event) => setQuery(event.target.value)}
+        onChange={(event) => {
+          const nextQuery = event.target.value;
+          setQuery(nextQuery);
+          if (nextQuery.trim().length < 2) {
+            setBooks([]);
+            setSearched(false);
+            setLoading(false);
+          }
+        }}
         maxLength={120}
         placeholder="Try a title, author or subject…"
         autoComplete="off"

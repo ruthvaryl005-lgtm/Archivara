@@ -45,7 +45,7 @@ function mapWork(record: {
     coverSourceUrl: string | null;
     priceCents: number | null;
     currency: string;
-    chapters: { position: number; title: string | null; text: string | null }[];
+    chapters?: { position: number; title: string | null; text: string | null }[];
   }[];
   learningResources: {
     id: string;
@@ -79,11 +79,18 @@ function mapWork(record: {
     priceCents: edition?.priceCents,
     currency: edition?.currency,
     resources: record.learningResources,
-    chapters: rightsEvidenceVerified ? edition?.chapters.filter((chapter): chapter is { position: number; title: string | null; text: string } => !!chapter.text?.trim()) : [],
+    chapters: rightsEvidenceVerified ? edition?.chapters?.filter((chapter): chapter is { position: number; title: string | null; text: string } => !!chapter.text?.trim()) : [],
   };
 }
 
 const publishedEditionInclude = {
+  where: { status: "PUBLISHED" as const },
+  include: { language: true, rights: true },
+  orderBy: { createdAt: "asc" as const },
+  take: 1,
+};
+
+const readerEditionInclude = {
   where: { status: "PUBLISHED" as const },
   include: {
     language: true,
@@ -171,7 +178,7 @@ export async function getWorkBySlug(slug: string): Promise<Work | null> {
       where: { slug, status: "PUBLISHED" },
       include: {
         credits: { where: { role: "AUTHOR" }, include: { contributor: true } },
-        editions: publishedEditionInclude,
+        editions: readerEditionInclude,
         learningResources: approvedLearningResources,
       },
     });

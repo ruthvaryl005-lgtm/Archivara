@@ -121,3 +121,22 @@ footer{border-top:1px solid #a855f766;box-shadow:0 -5px 24px #a855f722}footer>sp
 .studioResource small{display:block;margin-top:12px;color:#c4b5fd}.editionPrice{margin-top:18px;color:#ffe6a0;font-weight:650}
 @media(max-width:560px){.publishStatus{padding:16px}.priceCard{padding:20px}.studioResource{padding:16px}}
 @media(prefers-reduced-motion:reduce){.publishHero h1,.priceCard,.learningStudio{animation:none}}
+
+
+
+/* Archivara Studio landing experience */
+.homeStudio{max-width:1120px;margin:0 auto;padding:70px clamp(20px,7vw,100px);border-top:1px solid #a855f755}
+.homeStudio h2{font:400 clamp(2rem,5vw,3rem) Georgia,serif;color:#ffe6a0}.homeStudio>p:not(.eyebrow){max-width:650px;color:var(--muted);line-height:1.8}
+.homeStudio .cta{margin-top:12px}
+.studioPage{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#24123b 0%,#08070c 55%);color:var(--ink)}
+.studioLandingHero{max-width:1120px;margin:0 auto;padding:clamp(56px,9vw,110px) clamp(20px,6vw,72px)}
+.studioLandingHero h1{font-size:clamp(2.8rem,7vw,5.5rem);background:var(--spectrum);background-size:200% auto;background-clip:text;color:transparent;animation:shimmer 10s linear infinite}
+.studioLandingHero>p:not(.eyebrow){max-width:760px;color:var(--muted);line-height:1.8}
+.studioLandingGrid{max-width:1120px;margin:0 auto;padding:0 clamp(20px,6vw,72px) 70px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.studioLandingGrid article{padding:28px;border:1px solid transparent;border-radius:20px;background:linear-gradient(145deg,#21172e,#100d19) padding-box,conic-gradient(from var(--orbit),#ff78c6,#ffc66b,#fff09b,#a9f2a1,#6fe8ff,#a78bfa,#ff78c6) border-box;box-shadow:0 0 20px #a855f733;animation:orbit 17s linear infinite}
+.studioLandingGrid article>span{font-size:2rem;color:#ffe6a0;text-shadow:0 0 20px #e8c97a}.studioLandingGrid article .eyebrow{margin:16px 0 8px}
+.studioLandingGrid h2{font:400 1.55rem Georgia,serif;color:#ffe6a0}.studioLandingGrid article>p:last-child{color:var(--muted);line-height:1.75}
+.studioLandingNote{max-width:1120px;margin:0 auto;padding:35px clamp(20px,6vw,72px) 90px;border-top:1px solid #a855f755}
+.studioLandingNote h2{font:400 clamp(1.8rem,4vw,2.6rem) Georgia,serif;color:#ffe6a0}.studioLandingNote>p{max-width:800px;color:var(--muted);line-height:1.8}
+.studioAvailability{padding:18px;border-left:2px solid #e8c97a;background:#e8c97a0c;border-radius:0 12px 12px 0}
+@media(prefers-reduced-motion:reduce){.studioLandingHero h1,.studioLandingGrid article{animation:none}}

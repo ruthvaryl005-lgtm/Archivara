@@ -1,5 +1,7 @@
 # Archivara
 
+![A walkthrough of the Archivara Home, Library and External catalogue pages on a laptop](docs/preview.gif)
+
 **The World's Knowledge, Preserved.**
 
 Archivara is a multilingual global knowledge library designed to make knowledge discoverable, understandable, and connected across languages, cultures, disciplines, and time.

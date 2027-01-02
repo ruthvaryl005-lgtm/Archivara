@@ -28,6 +28,11 @@ export default async function ReaderPage({ params }: { params: Promise<{ slug: s
         ) : null}
         {chapters.length > 0 ? (
           <div className="readerText">
+            {work.gutenbergId && (
+              <p className="readerSourceNote">
+                Full text from <a href={`https://www.gutenberg.org/ebooks/${work.gutenbergId}`} target="_blank" rel="noreferrer">Project Gutenberg, ebook #{work.gutenbergId}</a> — public domain in the USA.
+              </p>
+            )}
             {chapters.map((chapter) => (
               <section className="readerChapter" id={`chapter-${chapter.position}`} key={chapter.position}>
                 <h2>{chapter.title || `Chapter ${chapter.position}`}</h2>

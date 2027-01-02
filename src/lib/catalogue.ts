@@ -2,6 +2,7 @@ import { Prisma } from "@prisma/client";
 import { categories as previewCategories, works as previewWorks, type Work } from "@/lib/catalog";
 import { databaseConfigured, prisma } from "@/lib/prisma";
 import { languageRegistry } from "@/lib/language-registry";
+import { fetchGutenbergChapters } from "@/lib/gutenberg";
 
 export type LanguageOption = {
   tag: string;
@@ -172,7 +173,13 @@ export async function getCategoryOptions(): Promise<string[]> {
 
 export async function getWorkBySlug(slug: string): Promise<Work | null> {
   const preview = previewWorks.find((work) => work.slug === slug) ?? null;
-  if (!databaseConfigured || !prisma) return preview;
+  if (!databaseConfigured || !prisma) {
+    if (preview?.gutenbergId && !preview.chapters?.length) {
+      const chapters = await fetchGutenbergChapters(preview.gutenbergId);
+      if (chapters.length > 0) return { ...preview, chapters };
+    }
+    return preview;
+  }
   try {
     const record = await prisma.work.findFirst({
       where: { slug, status: "PUBLISHED" },
